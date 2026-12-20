@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 190.00 101.00" role="img" aria-labelledby="title">
+  <title id="title">Racing PPs</title>
+<defs>
+  <mask id="post-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="188" height="99">
+    <rect width="188" height="99" fill="white"/>
+    <rect x="85" width="19" height="42" rx="3" fill="black"/>
+  </mask>
+</defs>
+<g mask="url(#post-gap)">
+<rect x="5" y="12" width="178" height="82" rx="41" fill="none" stroke="#17191B" stroke-width="9"/>
+<rect x="25" y="29" width="138" height="48" rx="24" fill="none" stroke="#17191B" stroke-width="8"/>
+</g>
+<rect x="88" y="0" width="13" height="39" rx="2" fill="#17191B"/>
+</svg>

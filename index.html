@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191b">
+  <title>Racing PPs — Past Performances, Simplified</title>
+  <link rel="icon" href="branding/logos/racingpps-mark-mono.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#home" class="brand"><img src="branding/logos/racingpps-horizontal-dark.svg" alt="Racing PPs"></a>
+      <nav aria-label="Main navigation"><a href="#tracks">Race cards</a><button id="open-last-order" type="button" hidden>Order status</button><button id="open-pickup" type="button">Pickup</button><button id="open-sheets" type="button">Checkout <span id="sheet-count">0</span></button></nav>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-inner">
+        <h1 id="headline">Past Performances.<br><em>Simplified.</em></h1>
+        <p>Pick a track, choose your races, and print the past performances you need.</p>
+        <form id="track-search" role="search">
+          <label class="sr-only" for="query">Find a track</label>
+          <input id="query" type="search" placeholder="Find a track…" autocomplete="off">
+          <button type="submit">Find a track <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+    <section class="wrap cards-section" id="tracks" aria-labelledby="cards-title">
+      <div class="section-heading">
+        <h2 id="cards-title">Race cards</h2>
+        <p class="sample-label" id="schedule-date">Sample race day <span aria-hidden="true">·</span> Dec 20, 2025</p>
+      </div>
+      <div id="track-list" class="track-list"></div>
+      <p id="search-status" role="status" class="sr-only"></p>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><img src="branding/logos/racingpps-horizontal-mono.svg" alt="Racing PPs"><small>Prototype with sample race data</small></footer>
+  <dialog id="race-dialog" aria-labelledby="race-title">
+    <div class="dialog-top">
+      <div><p class="dialog-label" id="race-card-source">Sample race card</p><h2 id="race-title"></h2></div>
+      <button class="close" type="button" data-close aria-label="Close race card">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="selection-bar"><p id="race-unit-price"></p><button class="text-button" id="toggle-all" type="button">Select all</button></div>
+      <div id="race-list"></div>
+    </div>
+    <div class="dialog-actions"><span id="race-count" aria-live="polite"></span><button class="primary" id="save-races" type="button">Save selections</button></div>
+  </dialog>
+  <dialog id="pickup-dialog" aria-labelledby="pickup-title">
+    <div class="dialog-top"><h2 id="pickup-title">Pickup location</h2><button class="close" type="button" data-close aria-label="Close pickup locations">×</button></div>
+    <div class="dialog-body">
+      <p class="dialog-intro">Choose where you’ll pick up your packet.</p>
+      <button id="find-nearby" class="secondary" type="button">Find nearby locations</button>
+      <p id="location-status" role="status"></p>
+      <div id="venue-list"></div>
+      <details class="qr-demo"><summary>Try the venue QR flow</summary>
+        <p>At a venue, scan the posted QR with your phone’s camera. You can also open the venue link directly on this device.</p>
+        <a id="venue-demo-link" href="?venue=lava-lanes">Open the Lava Lanes QR link</a>
+      </details>
+    </div>
+    <div class="dialog-actions"><button class="primary" id="confirm-pickup" type="button">Confirm pickup location</button></div>
+  </dialog>
+  <dialog id="order-dialog" aria-labelledby="order-title">
+    <div class="dialog-top"><h2 id="order-title">Checkout</h2><button class="close" type="button" data-close aria-label="Close order">×</button></div>
+    <div class="dialog-body" id="order-body"></div>
+    <div class="dialog-actions" id="order-actions">
+      <button class="secondary" id="change-pickup" type="button">Change pickup</button>
+      <button class="primary" id="continue-payment" type="submit" form="checkout-form">Continue to payment</button>
+      <button class="primary" id="close-receipt" type="button" data-close hidden>Done</button>
+    </div>
+  </dialog>
+  <dialog id="location-warning" aria-labelledby="location-warning-title" aria-describedby="location-warning-message">
+    <div class="dialog-top">
+      <h2 id="location-warning-title">Confirm pickup location</h2>
+      <button class="close" type="button" data-close aria-label="Return to checkout">×</button>
+    </div>
+    <div class="dialog-body"><p id="location-warning-message"></p></div>
+    <div class="dialog-actions">
+      <button class="secondary" id="warning-change-pickup" type="button" autofocus>Change pickup</button>
+      <button class="primary" id="warning-continue" type="button">Continue anyway</button>
+    </div>
+  </dialog>
+  <dialog id="payment-dialog" aria-labelledby="payment-title">
+    <div class="dialog-top">
+      <div><p class="dialog-label">Racing PPs · Stripe demo</p><h2 id="payment-title">Payment</h2></div>
+      <button class="close" type="button" data-close aria-label="Cancel demo payment">×</button>
+    </div>
+    <form id="payment-form" class="dialog-body">
+      <div class="payment-summary">
+        <div><strong id="payment-races"></strong><p id="payment-venue"></p></div>
+        <strong class="payment-total" id="payment-total"></strong>
+      </div>
+      <p class="payment-demo-note">Test checkout. Choose a method to simulate payment. Real card details and wallet sign-in aren’t needed.</p>
+      <fieldset class="payment-methods">
+        <legend>Payment method</legend>
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="card" checked>
+          <span><strong>Credit or debit card</strong><small>Demo Visa ending in 4242</small></span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="apple-pay">
+          <span><strong>Apple Pay</strong><small>Simulated wallet</small></span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="samsung-pay">
+          <span><strong>Samsung Pay</strong><small>Simulated wallet</small></span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="link">
+          <span><strong>Link</strong><small>Simulated express checkout</small></span>
+        </label>
+      </fieldset>
+      <p id="payment-status" role="status"></p>
+    </form>
+    <div class="dialog-actions">
+      <button class="secondary" type="button" data-close>Back to order</button>
+      <button class="primary" id="submit-payment" type="submit" form="payment-form">Pay · Demo</button>
+    </div>
+  </dialog>
+</body>
+</html>
