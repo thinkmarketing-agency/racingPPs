@@ -1,6 +1,6 @@
 # Racing PPs demo
 
-Import this repository into Vercel with the repository root as the project root. Vercel detects Flask from `requirements.txt` and uses `app.py`. Leave the build command and output directory at their defaults.
+Import this repository into Vercel with the repository root as the project root. The `vercel.json` file selects the Flask preset and Vercel uses `app.py`. Leave the build command and output directory at their defaults. A static deployment will serve the page but return 404 at `/api/racing` and skip the sign-in gate.
 
 Under **Settings → Environment Variables**, add these variables to the environment you’ll deploy. Use Vercel’s **Secret** type for the password and API key.
 
