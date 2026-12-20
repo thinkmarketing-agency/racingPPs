@@ -77,6 +77,7 @@ dialog::backdrop { background: #101213b5; }
   nav button { gap: 5px; padding-inline: 7px; min-height: 40px; }
   #sheet-count { min-width: 18px; padding-inline: 4px; }
   .hero::before { background-position: 65% center; }
+  .hero-logo { width: min(86%, 15rem); }
   .track-list { grid-template-columns: 1fr; }
 }
 button[hidden] { display: none; }
