@@ -18,8 +18,8 @@ a { color: inherit; }
 .wrap { width: min(1136px, calc(100% - 64px)); margin-inline: auto; }
 .site-header { background: #101213; color: var(--paper); border-bottom: 1px solid #383b39; }
 .header-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: inline-flex; }
-.brand img { width: clamp(132px, 24vw, 205px); }
+.home-mark { display: grid; place-items: center; flex: 0 0 auto; min-height: 44px; }
+.home-mark img { display: block; width: 44px; height: auto; filter: brightness(0) invert(1); }
 nav { display: flex; align-items: center; gap: 26px; font-size: .9rem; font-weight: 650; }
 nav a { text-decoration: none; white-space: nowrap; }
 nav a:hover { color: var(--lime); }
@@ -28,9 +28,10 @@ nav button:hover { border-color: var(--lime); }
 #sheet-count { background: var(--lime); color: var(--carbon); border-radius: 20px; padding: 1px 6px; min-width: 21px; }
 .hero { background: #171a14; color: var(--paper); position: relative; isolation: isolate; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #101311 3%, #101311ed 30%, #10131152 66%, #10131112), url("assets/track-hero.jpg") center 53% / cover no-repeat; }
-.hero-inner { padding-block: clamp(54px, 7vw, 105px); }
+.hero-inner { padding-block: clamp(44px, 6.2vw, 84px); }
+.hero-logo { display: block; width: min(550px, 100%); height: auto; margin-bottom: clamp(20px, 3vw, 34px); }
 h1, h2, p { margin: 0; }
-h1 { font-size: clamp(2.5rem, 6.7vw, 5.3rem); font-style: italic; font-weight: 850; letter-spacing: -.065em; line-height: .99; }
+h1 { font-size: clamp(2.5rem, 6.3vw, 4.5rem); font-style: italic; font-weight: 850; letter-spacing: -.052em; line-height: .99; }
 h1 em { color: var(--lime); }
 .hero p { color: #e6e9de; margin-top: 22px; max-width: 390px; font-size: 1.06rem; line-height: 1.55; }
 #track-search { display: flex; max-width: 470px; margin-top: 25px; padding: 5px; background: #fff; border-radius: 10px; gap: 3px; }
@@ -70,8 +71,11 @@ dialog::backdrop { background: #101213b5; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 32px); }
-  .header-inner { min-height: 61px; gap: 12px; }
-  nav { gap: 11px; font-size: .78rem; }
+  .header-inner { min-height: 61px; gap: 8px; width: calc(100% - 24px); }
+  .home-mark img { width: 36px; }
+  nav { gap: 6px; min-width: 0; font-size: .75rem; }
+  nav button { gap: 5px; padding-inline: 7px; min-height: 40px; }
+  #sheet-count { min-width: 18px; padding-inline: 4px; }
   .hero::before { background-position: 65% center; }
   .track-list { grid-template-columns: 1fr; }
 }
@@ -119,7 +123,7 @@ button[hidden] { display: none; }
 .packet-cover .order-races { margin-block: 0; font-size: .88rem; }
 @media (max-width: 620px) {
   nav a { display: none; }
-  #open-pickup { max-width: 104px; display: block; overflow: hidden; text-overflow: ellipsis; }
+  #open-pickup { min-width: 0; max-width: clamp(64px, 22vw, 118px); display: block; overflow: hidden; text-overflow: ellipsis; }
   #order-actions { flex-wrap: wrap; }
 }
 #payment-dialog { width: min(530px, calc(100% - 24px)); }
@@ -143,10 +147,6 @@ button[hidden] { display: none; }
 #printer-demo-controls { margin: 10px 0; }
 #toggle-printer { margin-top: 7px; }
 .site-header [hidden] { display: none; }
-@media (max-width: 480px) {
-  .header-inner { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
-  .header-inner:has(#open-last-order:not([hidden])) nav { flex: 1 0 100%; justify-content: space-between; }
-}
 .pickup-proximity:not(:empty) { margin-top: 10px; font-size: .88rem; line-height: 1.45; }
 #location-warning { width: min(450px, calc(100% - 24px)); }
 #location-warning .dialog-top { background: #fff5df; }

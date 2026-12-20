@@ -5,21 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17191b">
   <title>Racing PPs — Past Performances, Simplified</title>
-  <link rel="icon" href="branding/logos/racingpps-mark-mono.svg">
+  <link rel="icon" type="image/svg+xml" href="branding/logos/racingpps-mark-mono.svg">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="home">
     <div class="wrap header-inner">
-      <a href="#home" class="brand"><img src="branding/logos/racingpps-horizontal-dark.svg" alt="Racing PPs"></a>
+      <a href="#home" class="home-mark" aria-label="Racing PPs home"><img src="branding/logos/racingpps-mark-mono.svg" width="44" height="24" alt=""></a>
       <nav aria-label="Main navigation"><a href="#tracks">Race cards</a><button id="open-last-order" type="button" hidden>Order status</button><button id="open-pickup" type="button">Pickup</button><button id="open-sheets" type="button">Checkout <span id="sheet-count">0</span></button></nav>
     </div>
   </header>
-  <main id="home">
+  <main>
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-inner">
-        <h1 id="headline">Past Performances.<br><em>Simplified.</em></h1>
+        <img class="hero-logo" src="branding/logos/racingpps-horizontal-dark.svg" alt="Racing PPs">
+        <h1 id="headline">Past<br>Performances<br><em>Simplified.</em></h1>
         <p>Pick a track, choose your races, and print the past performances you need.</p>
         <form id="track-search" role="search">
           <label class="sr-only" for="query">Find a track</label>
