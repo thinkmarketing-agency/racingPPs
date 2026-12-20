@@ -20,6 +20,7 @@ PUBLIC_FILES = {
     "/branding/logos/racingpps-horizontal-mono.svg",
     "/branding/logos/racingpps-mark-mono.svg",
 }
+SHARE_FILES = {"/share": "share.html", "/share-card.jpg": "assets/share-card.jpg"}
 BOARD = "https://api.puntersedge.online/v1/racing/tote?country=US%2CCA"
 
 
@@ -84,6 +85,8 @@ class PreviewHandler(SimpleHTTPRequestHandler):
     def parse_request(self):
         if not super().parse_request():
             return False
+        if self.command in {"GET", "HEAD"} and self.path.split("?", 1)[0] in SHARE_FILES:
+            return True
         authorization = self.headers.get("Authorization", "").encode("utf-8")
         if compare_digest(authorization, self.server.demo_authorization):
             return True
@@ -98,7 +101,10 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def send_head(self):
-        if self.path.split("?", 1)[0] not in PUBLIC_FILES:
+        path = self.path.split("?", 1)[0]
+        if path in SHARE_FILES:
+            self.path = "/" + SHARE_FILES[path]
+        elif path not in PUBLIC_FILES:
             self.send_error(404)
             return None
         return super().send_head()

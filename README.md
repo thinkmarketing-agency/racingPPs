@@ -19,3 +19,5 @@ swift scripts/venue-qr.swift 'https://YOUR-DEMO-HOST/?venue=lava-lanes' /tmp/lav
 ```
 
 Test with Wi-Fi off on the phone. The link should prompt for sign-in and open the home page with Lava Lanes selected for confirmation. Payment and printing are simulated. Order status is stored in the browser that placed the order.
+
+For text messages, share [racingpps.com/share](https://www.racingpps.com/share). That public page and its preview image load without sign-in. The **View demo** link leads to the password-protected app.
